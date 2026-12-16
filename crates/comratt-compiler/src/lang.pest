@@ -55,22 +55,22 @@ select_expr  = {
 }
 box_expr     = { "box" ~ expr }
 unbox_expr   = { "unbox" ~ expr }
-never_expr   = { "never"}
+never_expr   = { "never" }
 
 primary = _{
-    let_expr
+    parenthesis_or_tuple
+  | unit_lit
+  | integer
+  | identifier
+  | true_lit
+  | false_lit
+  | let_expr
   | fun_expr
   | if_expr
   | delay_expr
   | advance_expr
   | wait_expr
   | select_expr
-  | parenthesis_or_tuple
-  | integer
-  | true_lit
-  | false_lit
-  | unit_lit
-  | identifier
   | box_expr
   | unbox_expr
   | never_expr
@@ -97,17 +97,17 @@ mul_op        = { "*" | "/" }
 // Terminals
 identifier = @{ !keyword ~ (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_")* }
 integer    = @{ "-"? ~ ("0" | ASCII_NONZERO_DIGIT ~ ASCII_DIGIT*) }
-true_lit   =  { "true" }
-false_lit  =  { "false" }
+true_lit   = @{ "true" ~ !(ASCII_ALPHANUMERIC | "_") }
+false_lit  = @{ "false" ~ !(ASCII_ALPHANUMERIC | "_") }
 unit_lit   =  { "()" }
 
 eq     = @{ "=" }
-in_    = @{ "in" }
-then   = @{ "then" }
-else_  = @{ "else" }
-left_  = @{ "left" }
-right_ = @{ "right" }
-both_  = @{ "both" }
+in_    = @{ "in" ~ !(ASCII_ALPHANUMERIC | "_") }
+then   = @{ "then" ~ !(ASCII_ALPHANUMERIC | "_") }
+else_  = @{ "else" ~ !(ASCII_ALPHANUMERIC | "_") }
+left_  = @{ "left" ~ !(ASCII_ALPHANUMERIC | "_") }
+right_ = @{ "right" ~ !(ASCII_ALPHANUMERIC | "_") }
+both_  = @{ "both" ~ !(ASCII_ALPHANUMERIC | "_") }
 
 keyword = _{
     ( "def"
