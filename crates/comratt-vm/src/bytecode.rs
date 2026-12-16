@@ -21,7 +21,7 @@ pub enum Op {
     CallWasm(u32, u8),
     CallBytecode(u32, u8),
     GetClock,
-    ConstClock(u32),
+    ConstClock(u64),
     MakeTuple(u8),
     AccessTuple(u8),
     Return,
@@ -34,7 +34,7 @@ pub enum Op {
     BitAnd,
 }
 
-#[derive(Debug, serde::Deserialize, serde::Serialize)]
+#[derive(Debug, Clone, serde::Deserialize, serde::Serialize)]
 pub struct Function {
     pub name: String,
     pub param_count: u16,

@@ -1144,9 +1144,6 @@ impl Inference {
             }
         }
 
-        // TODO we need to error out somewhere if there are duplicate channel names
-        context.channels.sort_by(|a, b| a.0.cmp(&b.0));
-
         for toplevel in toplevels {
             match toplevel {
                 Toplevel::FunDef(name, fun_ty, args, body) => {

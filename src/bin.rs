@@ -96,6 +96,11 @@ fn reactive_loop(
 ) {
     vm.init_channels(channel_names.len());
 
+    for (i, name) in channel_names.iter().enumerate() {
+        eprintln!("  [{i}] {name}");
+    }
+    eprintln!("Input channel data: <channel_idx> <int_value>");
+
     // execute output-init functions
     let mut thunks: Vec<Value> = (0..output_labels.len())
         .map(|i| {
@@ -103,17 +108,17 @@ fn reactive_loop(
             let fn_ref = *fn_map
                 .get(&init_name)
                 .unwrap_or_else(|| panic!("missing {init_name}"));
-            match fn_ref {
+            let init_val = match fn_ref {
                 FunRef::Bytecode(idx) => vm.execute(idx, vec![]),
                 FunRef::Wasm(_) => panic!("{init_name} compiled to WASM incorrectly"),
+            };
+            let (initial_head, next_thunk) = VM::<WasmtimeBackend>::unpack_initial_output(init_val);
+            if let Some(head) = initial_head {
+                println!("[{i}] {}: {head}", output_labels[i]);
             }
+            next_thunk
         })
         .collect();
-
-    for (i, name) in channel_names.iter().enumerate() {
-        eprintln!("  [{i}] {name}");
-    }
-    eprintln!("Input channel data: <channel_idx> <int_value>");
 
     let stdin = std::io::stdin();
     for line in stdin.lock().lines() {
@@ -139,7 +144,7 @@ fn reactive_loop(
 
         let updates = vm.step(&mut thunks, channel_idx, val);
         for (i, out_val) in updates {
-            println!("[{i}] {}: {}", output_labels[i as usize], out_val.as_i32());
+            println!("[{i}] {}: {out_val}", output_labels[i as usize]);
         }
     }
 }

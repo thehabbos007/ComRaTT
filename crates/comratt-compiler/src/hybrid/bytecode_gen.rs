@@ -290,7 +290,7 @@ impl Compiler {
                         .channel_indices
                         .get(name)
                         .unwrap_or_else(|| panic!("unknown channel in clock expr: {name}"));
-                    self.emit(Op::ConstClock(1u32 << idx));
+                    self.emit(Op::ConstClock(1u64 << idx));
                 }
                 ClockExpr::Cl(var) => {
                     if let Some(&local_idx) = self.locals.get(var) {
@@ -317,6 +317,10 @@ pub fn compile_reactive(
     fn_map: &mut HashMap<String, FunRef>,
     channel_indices: HashMap<String, u16>,
 ) -> Vec<Function> {
+    assert!(
+        channel_indices.len() <= 64,
+        "ComRaTT supports at most 64 channels"
+    );
     let mut compiler = Compiler {
         functions: vec![],
         fn_map: fn_map.clone(),
