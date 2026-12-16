@@ -1,3 +1,11 @@
+[workspace]
+members = [
+    ".",
+    "crates/comratt-compiler",
+    "crates/comratt-vm",
+    "crates/comratt-wasmtime-backend",
+]
+
 [package]
 name = "comratt"
 version = "0.1.0"

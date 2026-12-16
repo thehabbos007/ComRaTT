@@ -11,7 +11,7 @@ pub mod types;
 
 // LSP in Zed goes out the window
 // with this cfg. Too lazy to find a fix atm.
-//#[cfg(target_arch = "wasm32")]
+#[cfg(target_arch = "wasm32")]
 pub mod wasm_exports {
     use wasm_bindgen::prelude::*;
 

@@ -166,7 +166,6 @@ dependencies = [
  "serde",
  "wasm-bindgen",
  "wasm-encoder 0.225.0",
- "wat",
 ]
 
 [[package]]

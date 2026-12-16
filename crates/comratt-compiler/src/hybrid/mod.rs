@@ -88,7 +88,7 @@ pub fn compile(prog: &TypedProg) -> HybridProgram {
     let pure_fn_names: Vec<String> = pure_fns.iter().map(|(n, ..)| n.clone()).collect();
 
     let wasm_bytes = if pure_fns.is_empty() {
-        wat::parse_str("(module)").unwrap()
+        wasm_encoder::Module::new().finish()
     } else {
         wasm_gen::compile_pure(&pure_fns)
     };

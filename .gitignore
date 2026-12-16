@@ -37,7 +37,8 @@ _opam/
 *.wasm
 
 result
-.zed
+.zed/*
+!.zed/settings.json
 
 
 # Added by cargo
